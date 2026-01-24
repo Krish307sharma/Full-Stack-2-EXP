@@ -1,32 +1,26 @@
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+
 import Home from "./pages/home";
 import About from "./pages/about";
 import Contact from "./pages/contact";
 
 function App() {
-  const path = window.location.pathname;
-
-  let Page;
-  if (path === "/about") Page = <About />;
-  else if (path === "/contact") Page = <Contact />;
-  else Page = <Home />;
-
   return (
-    <div>
+    <Router>
       <nav>
-        <button onClick={() => (window.location.href = "/")}>
-          Home
-        </button>
-        <button onClick={() => (window.location.href = "/about")}>
-          About
-        </button>
-        <button onClick={() => (window.location.href = "/contact")}>
-          Contact
-        </button>
+        <Link to="/"><button>Home</button></Link>
+        <Link to="/about"><button>About</button></Link>
+        <Link to="/contact"><button>Contact</button></Link>
       </nav>
 
       <hr />
-      {Page}
-    </div>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+    </Router>
   );
 }
 
